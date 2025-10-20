@@ -1,0 +1,16 @@
+@import 'tailwindcss';
+
+body {
+  background-color: #000;
+  color: white;
+}
+
+.large-title {
+  font-size: clamp(9rem, 0.5rem + 16vw, 22rem);
+  text-align: center;
+  background-image: linear-gradient(to bottom, #fff 30%, #999);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
