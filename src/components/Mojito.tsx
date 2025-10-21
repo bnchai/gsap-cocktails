@@ -3,33 +3,35 @@ const Mojito = () => {
     <section id="mojito" className="relative min-h-dvh pt-36 md:pt-28">
       <h1 className="mojito-text">MOJITO</h1>
       {/* content */}
-      <div className="my-6 mx-12 md:mt-0 md:mx-auto md:max-w-xs">
-        <div className="hidden md:block mb-10 mx-auto w-fit">
-          <p className="mb-3">Cool. Crisp. Classic.</p>
-          <p className="text-center text-5xl font-medium text-amber-200/90 leading-tight tracking-wide">
-            Sip the Spirit <br />
-            of Summer
-          </p>
-        </div>
-        <div>
-          <p className="mb-5 text-lg text-gray-200">
-            Every cocktail on our menu is a blend of premium ingredients,
-            creative flair, and timeless recipes <br />— designed to delight
-            your senses.
-          </p>
-          <a
-            href="#cocktails"
-            className="text-lg font-semibold opacity-80 hover:text-amber-200/90"
-          >
-            View cocktails
-          </a>
+      <div className="lg:absolute lg:bottom-24 w-full">
+        <div className="my-6 mx-12 md:my-0 flex flex-col lg:flex-row justify-center items-center lg:justify-between gap-10">
+          <div className="hidden md:block max-w-xs">
+            <p className="mb-3">Cool. Crisp. Classic.</p>
+            <p className="text-center lg:text-left text-5xl font-medium text-amber-200/90 leading-tight tracking-wide">
+              Sip the Spirit <br />
+              of Summer
+            </p>
+          </div>
+          <div className="md:max-w-2xs">
+            <p className="mb-5 text-lg text-gray-200">
+              Every cocktail on our menu is a blend of premium ingredients,
+              creative flair, and timeless recipes <br />— designed to delight
+              your senses.
+            </p>
+            <a
+              href="#cocktails"
+              className="text-lg font-semibold opacity-80 hover:text-amber-200/90"
+            >
+              View cocktails
+            </a>
+          </div>
         </div>
       </div>
       {/* left leaf  */}
-      <div className="absolute -left-16 bottom-0 md:top-48 xl:top-36 2xl:top-52 size-56 bg-red-200 rounded-full" />
+      <div className="absolute -left-16 bottom-0 md:bottom-auto md:top-48 xl:top-56 2xl:top-64 w-1/3 md:size-64 aspect-square bg-green-800 rounded-full" />
       {/* right leaf */}
-      <div className="absolute right-0 top-1/2 md:top-auto md:bottom-8 xl:top-36 2xl:top-52 overflow-hidden size-36 md:size-52">
-        <div className="ml-20 size-full bg-red-200 rounded-full" />
+      <div className="absolute right-0 top-1/2 md:top-auto md:bottom-8 xl:top-36 2xl:top-52 overflow-hidden size-36 md:size-64 -z-10">
+        <div className="ml-20 size-full bg-green-800 rounded-full" />
       </div>
     </section>
   );
