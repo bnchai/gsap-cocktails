@@ -5,12 +5,16 @@ body {
   color: white;
 }
 
-.large-title {
-  font-size: clamp(9rem, 0.5rem + 16vw, 22rem);
-  text-align: center;
+@utility text-primary-gradient {
   background-image: linear-gradient(to bottom, #fff 30%, #999);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
+}
+
+@layer components {
+  .mojito-text {
+    @apply text-primary-gradient text-center text-8xl font-bold md:text-[clamp(9rem,0.5rem+16vw,22rem)];
+  }
 }
