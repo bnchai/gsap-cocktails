@@ -1,5 +1,9 @@
 @import 'tailwindcss';
 
+@theme {
+  --color-primary: #e7d393;
+}
+
 body {
   background-color: #000;
   color: white;
@@ -16,5 +20,9 @@ body {
 @layer components {
   .mojito-text {
     @apply text-primary-gradient text-center text-8xl font-bold text-[clamp(6rem,0.5rem+16vw,22rem)];
+  }
+
+  .bg-noisy {
+    @apply bg-[url('/images/noise.png')] bg-no-repeat bg-cover;
   }
 }

@@ -1,3 +1,4 @@
+import Cocktails from './components/Cocktails';
 import Mojito from './components/Mojito';
 import NavBar from './components/NavBar';
 
@@ -7,6 +8,7 @@ const App = () => {
       <NavBar />
       <main>
         <Mojito />
+        <Cocktails />
       </main>
     </>
   );
