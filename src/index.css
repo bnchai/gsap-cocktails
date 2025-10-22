@@ -25,4 +25,8 @@ body {
   .bg-noisy {
     @apply bg-[url('/images/noise.png')] bg-no-repeat bg-cover;
   }
+
+  .grid-image {
+    @apply w-full h-full object-cover rounded-2xl;
+  }
 }

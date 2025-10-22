@@ -7,7 +7,7 @@ const Mojito = () => {
       >
         <h1 className="mojito-text">MOJITO</h1>
         {/* content */}
-        <div className="lg:absolute lg:bottom-24 w-full">
+        <div className="lg:absolute lg:bottom-24 w-full z-10">
           <div className="container my-6 mx-auto md:my-0 px-6 flex flex-col lg:flex-row justify-center items-center lg:justify-between gap-10">
             <div className="hidden md:block max-w-xs">
               <p className="mb-3">Cool. Crisp. Classic.</p>
@@ -34,7 +34,7 @@ const Mojito = () => {
         {/* left leaf  */}
         <div className="absolute -left-16 bottom-0 md:bottom-auto md:top-48 xl:top-56 2xl:top-64 w-1/3 md:size-64 aspect-square bg-green-800 rounded-full" />
         {/* right leaf */}
-        <div className="absolute right-0 top-1/2 md:top-auto md:bottom-8 xl:top-36 2xl:top-52 overflow-hidden size-36 md:size-64 -z-10">
+        <div className="absolute right-0 top-1/2 md:top-auto md:bottom-8 xl:top-36 2xl:top-52 overflow-hidden size-36 md:size-64">
           <div className="ml-20 size-full bg-green-800 rounded-full" />
         </div>
       </section>
