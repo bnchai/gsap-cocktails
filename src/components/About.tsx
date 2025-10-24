@@ -1,6 +1,9 @@
 const About = () => {
   return (
-    <section id="about" className="my-40 mx-auto px-10 container">
+    <section
+      id="about"
+      className="min-h-dvh py-32 md:py-40 mx-auto px-10 container"
+    >
       <div className="mb-16 grid grid-cols-1 lg:grid-cols-12 gap-8">
         <div className="lg:col-span-8 lg:max-w-lg">
           <div className="mb-8 py-2 px-4 w-fit bg-white text-black rounded-full tracking-tight">
@@ -10,7 +13,7 @@ const About = () => {
             Where every detail matters -from muddle to garnish
           </h2>
         </div>
-        <div className="space-y-4 col-span-4 flex flex-col">
+        <div className="space-y-4 lg:col-span-4 flex flex-col">
           <p className="text-lg text-gray-200 flex-1">
             Every cocktail we serve is a reflection of our obsession with detail
             — from the first muddle to the final garnish. That care is what
@@ -31,7 +34,7 @@ const About = () => {
           <img
             src="/images/abt1.png"
             alt="grid-img-1"
-            className="grid-image max-lg:aspect-[3] opacity-60"
+            className="grid-image max-lg:aspect-[3] opacity-70"
           />
           <img
             src="/images/abt2.png"
@@ -41,19 +44,19 @@ const About = () => {
           <img
             src="/images/abt3.png"
             alt="grid-img-3"
-            className="grid-image max-lg:aspect-[3] opacity-60"
+            className="grid-image max-lg:aspect-[3] opacity-70"
           />
         </div>
         <div className="grid grid-cols-12 gap-4 aspect-[3] lg:aspect-[4]">
           <img
             src="/images/abt4.png"
             alt="grid-img-4"
-            className="grid-image col-span-8 opacity-60"
+            className="grid-image col-span-8 opacity-70"
           />
           <img
             src="/images/abt5.png"
             alt="grid-img-5"
-            className="grid-image col-span-4 opacity-60"
+            className="grid-image col-span-4 opacity-70"
           />
         </div>
       </div>

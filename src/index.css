@@ -17,9 +17,20 @@ body {
   color: transparent;
 }
 
+@utility masked-img {
+  mask-image: url('images/mask-img.png');
+  mask-repeat: no-repeat;
+  mask-size: 50%;
+  mask-position: center;
+}
+
+@utility abs-center {
+  @apply absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2;
+}
+
 @layer components {
-  .mojito-text {
-    @apply text-primary-gradient text-center text-8xl font-bold text-[clamp(6rem,0.5rem+16vw,22rem)];
+  .head-text {
+    @apply text-primary-gradient text-center text-8xl font-bold text-[clamp(4rem,0.2rem+14vw,22rem)] font-serif;
   }
 
   .bg-noisy {
@@ -29,4 +40,9 @@ body {
   .grid-image {
     @apply w-full h-full object-cover rounded-2xl;
   }
+}
+
+/* TODO: remove border */
+section {
+  border-bottom: 1px solid;
 }

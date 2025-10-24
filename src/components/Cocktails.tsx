@@ -5,7 +5,7 @@ const Cocktails = () => {
     <section id="cocktails" className="relative min-h-dvh bg-noisy">
       <div className="container mx-auto pt-40 pb-10 px-4 flex flex-col md:flex-row justify-between gap-16">
         <div className="md:w-2xs 2xl:w-sm z-10">
-          <h2 className="mb-4 text-xl font-semibold">Most popular cocktails</h2>
+          <h2 className="mb-6 text-xl font-semibold">Most popular cocktails</h2>
           <ul className="space-y-6">
             {cocktailLists.map((item) => (
               <li key={item.name} className="flex items-center justify-between">
@@ -23,7 +23,7 @@ const Cocktails = () => {
           </ul>
         </div>
         <div className="md:w-2xs 2xl:w-sm z-10">
-          <h2 className="mb-4 text-xl font-semibold">Most popular cocktails</h2>
+          <h2 className="mb-6 text-xl font-semibold">Most popular cocktails</h2>
           <ul className="space-y-6">
             {cocktailLists.map((item) => (
               <li key={item.name} className="flex items-center justify-between">
