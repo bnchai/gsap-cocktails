@@ -30,7 +30,7 @@ body {
 
 @layer components {
   .head-text {
-    @apply text-primary-gradient text-center text-8xl font-bold text-[clamp(4rem,0.2rem+14vw,22rem)] font-serif;
+    @apply text-primary-gradient text-center text-8xl font-bold text-[clamp(4rem,0.2rem+14vw,20rem)] font-serif;
   }
 
   .bg-noisy {
