@@ -17,6 +17,14 @@ body {
   color: transparent;
 }
 
+@utility bg-radial-sm {
+  background: radial-gradient(circle, #444, black 40%, transparent);
+}
+
+@utility bg-radial-lg {
+  background: radial-gradient(circle, #444, black 80%, transparent);
+}
+
 @utility masked-img {
   mask-image: url('images/mask-img.png');
   mask-repeat: no-repeat;

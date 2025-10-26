@@ -2,19 +2,19 @@ import { featureLists, goodLists } from '../constants';
 
 const TheArt = () => {
   return (
-    <section id="art" className="relative min-h-dvh mt-20">
+    <section id="art" className="relative min-h-dvh mt-20 bg-radial-sm">
       <h2 className="head-text pt-20 opacity-50 tracking-wider max-md:text-6xl">
         The ART
       </h2>
-      <div className="absolute top-0 md:abs-center -z-10 w-full h-[50vh] md:w-[60vw]">
+      <div className="absolute top-0 md:abs-center w-full h-[50vh] md:w-[60vw]">
         <img
           src="/images/under-img.jpg"
           alt="cocktail"
           className="masked-img size-full object-contain rounded-3xl"
         />
       </div>
-      <div className="container mt-48 md:mt-20 mx-auto px-6 flex flex-col md:flex-row md:items-center justify-between">
-        <ul className="space-y-3 bg-black/40 p-4 rounded-2xl">
+      <div className="relative container mt-48 md:mt-20 mx-auto px-6 flex flex-col md:flex-row md:items-center justify-between">
+        <ul className="space-y-3 max-md:bg-black/40 p-4 rounded-2xl">
           {goodLists.map((item) => (
             <li key={item} className="flex items-center gap-2">
               <img src="/images/check.png" alt="check" />
@@ -22,7 +22,7 @@ const TheArt = () => {
             </li>
           ))}
         </ul>
-        <ul className="space-y-3 bg-black/40 p-4 rounded-2xl">
+        <ul className="space-y-3 max-md:bg-black/40 p-4 rounded-2xl">
           {featureLists.map((item) => (
             <li key={item} className="flex items-center gap-2">
               <img src="/images/check.png" alt="check" />
@@ -32,7 +32,7 @@ const TheArt = () => {
         </ul>
       </div>
 
-      <h2 className="pt-20 text-center text-3xl md:text-4xl font-semibold font-serif">
+      <h2 className="relative pt-20 text-center text-3xl md:text-4xl font-semibold font-serif">
         Sip-Worthy Perfection
       </h2>
 
