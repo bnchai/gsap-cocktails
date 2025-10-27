@@ -36,9 +36,9 @@ const TheArt = () => {
         Sip-Worthy Perfection
       </h2>
 
-      <div className="absolute bottom-32 left-1/2 -translate-x-1/2 w-full max-w-md xl:max-w-full">
+      <div className="absolute bottom-32 left-1/2 -translate-x-1/2 px-6 w-full max-w-md xl:max-w-full">
         <div className="text-center space-y-6">
-          <h3 className="flex flex-col xl:flex-row justify-center text-3xl md:text-5xl font-serif xl:gap-2">
+          <h3 className="flex flex-col xl:flex-row justify-center text-2xl md:text-5xl font-serif xl:gap-2">
             <span>Made with Craft,</span>
             <span>Poured with Passion</span>
           </h3>
