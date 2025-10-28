@@ -1,4 +1,4 @@
-import { SplitText } from 'gsap/all';
+import { ScrollTrigger, SplitText } from 'gsap/all';
 import About from './components/About';
 import Cocktails from './components/Cocktails';
 import Contact from './components/Contact';
@@ -9,6 +9,7 @@ import TheArt from './components/TheArt';
 import gsap from 'gsap';
 
 gsap.registerPlugin(SplitText);
+gsap.registerPlugin(ScrollTrigger);
 
 const App = () => {
   return (

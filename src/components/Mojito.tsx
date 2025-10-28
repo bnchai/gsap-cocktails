@@ -1,8 +1,11 @@
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { SplitText } from 'gsap/all';
+import { useRef } from 'react';
 
 const Mojito = () => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
   useGSAP(() => {
     const titleSplit = SplitText.create('.title-split', {
       type: 'chars',
@@ -30,7 +33,38 @@ const Mojito = () => {
       ease: 'expo.out',
       stagger: 0.06,
     });
-  });
+
+    gsap
+      .timeline({
+        scrollTrigger: {
+          trigger: '#mojito',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
+        },
+      })
+      .to('.left-leaf', { y: -200 }, 0)
+      .to('.right-leaf', { y: 200 }, 0);
+
+    const videoTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: '#mojito-video',
+        start: 'top top',
+        end: 'bottom top',
+        scrub: true,
+        pin: true,
+      },
+    });
+
+    const video = videoRef.current;
+    if (video) {
+      video.onloadedmetadata = () => {
+        videoTl.to(video, {
+          currentTime: video.duration,
+        });
+      };
+    }
+  }, []);
 
   return (
     <>
@@ -80,14 +114,14 @@ const Mojito = () => {
         />
       </section>
       <div className="absolute inset-0 -z-20">
-        <div className="absolute bottom-0 h-1/2 md:h-[80%] w-full">
-          {/* video */}
+        <div id="mojito-video" className="absolute bottom-0 size-full">
           <video
+            ref={videoRef}
             src="/videos/mojito.mp4"
             muted
             playsInline
             preload="auto"
-            className="size-full object-bottom object-cover md:object-contain"
+            className="absolute bottom-0 h-1/2 md:h-[80%] w-full object-bottom object-cover md:object-contain"
           />
         </div>
       </div>
