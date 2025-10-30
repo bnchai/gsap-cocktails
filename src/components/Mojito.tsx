@@ -1,10 +1,14 @@
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { SplitText } from 'gsap/all';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
+import { useMediaQuery } from 'react-responsive';
 
 const Mojito = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
+
+  const isMobile = useMediaQuery({ maxWidth: 767 });
+  const [isVideoLoaded, setIsVideoLoaded] = useState(false);
 
   useGSAP(() => {
     const titleSplit = SplitText.create('.title-split', {
@@ -45,26 +49,46 @@ const Mojito = () => {
       })
       .to('.left-leaf', { y: -200 }, 0)
       .to('.right-leaf', { y: 200 }, 0);
+  }, []);
 
-    const videoTl = gsap.timeline({
-      scrollTrigger: {
-        trigger: '#mojito-video',
-        start: 'top top',
-        end: 'bottom top',
-        scrub: true,
-        pin: true,
-      },
-    });
+  // Video Animation
+  useGSAP(
+    (_, contextSafe) => {
+      const video = videoRef.current;
+      if (!video) return;
 
-    const video = videoRef.current;
-    if (video) {
-      video.onloadedmetadata = () => {
+      const videoTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: '#mojito-video',
+          start: 'top top',
+          end: isMobile ? '120% top' : 'bottom top',
+          scrub: true,
+          pin: true,
+        },
+      });
+
+      const videoAnimation = contextSafe!(() => {
         videoTl.to(video, {
           currentTime: video.duration,
+          opacity: 0.5,
         });
-      };
+      });
+
+      if (!isVideoLoaded) {
+        video.onloadedmetadata = () => {
+          videoAnimation();
+          setIsVideoLoaded(true);
+        };
+        return;
+      }
+
+      videoAnimation();
+    },
+    {
+      dependencies: [isMobile],
+      revertOnUpdate: true,
     }
-  }, []);
+  );
 
   return (
     <>
