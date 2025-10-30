@@ -5,51 +5,57 @@ import { useRef, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 
 const Mojito = () => {
+  const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   const isMobile = useMediaQuery({ maxWidth: 767 });
   const [isVideoLoaded, setIsVideoLoaded] = useState(false);
 
-  useGSAP(() => {
-    const titleSplit = SplitText.create('.title-split', {
-      type: 'chars',
-      charsClass: 'head-text max-md:text-7xl',
-    });
+  useGSAP(
+    () => {
+      const titleSplit = SplitText.create('.title-split', {
+        type: 'chars',
+        charsClass: 'head-text max-md:text-7xl',
+      });
 
-    SplitText.create('.content-split', {
-      type: 'lines',
-      onSplit: (self) => {
-        return gsap.from(self.lines, {
-          yPercent: 100,
-          opacity: 0,
-          duration: 1.8,
-          ease: 'expo.out',
-          stagger: 0.06,
-          delay: 1,
-          onComplete: () => self.revert(),
-        });
-      },
-    });
-
-    gsap.from(titleSplit.chars, {
-      duration: 1.8,
-      yPercent: 100,
-      ease: 'expo.out',
-      stagger: 0.06,
-    });
-
-    gsap
-      .timeline({
-        scrollTrigger: {
-          trigger: '#mojito',
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true,
+      SplitText.create('.content-split', {
+        type: 'lines',
+        onSplit: (self) => {
+          return gsap.from(self.lines, {
+            yPercent: 100,
+            opacity: 0,
+            duration: 1.8,
+            ease: 'expo.out',
+            stagger: 0.06,
+            delay: 1,
+            onComplete: () => self.revert(),
+          });
         },
-      })
-      .to('.left-leaf', { y: -200 }, 0)
-      .to('.right-leaf', { y: 200 }, 0);
-  }, []);
+      });
+
+      gsap.from(titleSplit.chars, {
+        duration: 1.8,
+        yPercent: 100,
+        ease: 'expo.out',
+        stagger: 0.06,
+      });
+
+      gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: containerRef.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+          },
+        })
+        .to('.left-leaf', { y: -200 }, 0)
+        .to('.right-leaf', { y: 200 }, 0);
+    },
+    {
+      scope: containerRef,
+    }
+  );
 
   // Video Animation
   useGSAP(
@@ -95,6 +101,7 @@ const Mojito = () => {
       <section
         id="mojito"
         className="relative min-h-dvh pt-40 md:pt-28 bg-noisy"
+        ref={containerRef}
       >
         <h1 className="title-split head-text max-md:text-7xl">MOJITO</h1>
         {/* content */}
