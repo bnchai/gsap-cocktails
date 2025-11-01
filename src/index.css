@@ -49,8 +49,3 @@ body {
     @apply w-full h-full object-cover rounded-2xl;
   }
 }
-
-/* TODO: remove border */
-section {
-  border-bottom: 1px solid;
-}
