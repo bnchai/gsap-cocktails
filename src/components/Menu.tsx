@@ -65,7 +65,7 @@ const Menu = () => {
         {
           xPercent: 0,
           opacity: 1,
-          duration: 0.8,
+          duration: 0.4,
           ease: 'power1.inOut',
         }
       );
